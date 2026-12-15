@@ -647,8 +647,8 @@
                 type: source.arcana,
                 suit: suit || null,
                 img: source.arcana === 'major'
-                    ? `/tarot_img/${source.id < 10 ? '0' + source.id : source.id}.jpg`
-                    : `/tarot_img/${suit}_${rank}.jpg`,
+                    ? `./tarot_img/${source.id < 10 ? '0' + source.id : source.id}.jpg`
+                    : `./tarot_img/${suit}_${rank}.jpg`,
                 meaningUp: source.meaning_upright,
                 meaningRev: source.meaning_reversed,
                 source
@@ -729,7 +729,6 @@
             return texture;
         }
         const backTexture = createDeckBackTexture();
-        const defaultFront = textureLoader.load('https://via.placeholder.com/300x520/222/555?text=Tarot');
 
         // --- Objects ---
         const cardGroup = new THREE.Group();
@@ -1165,8 +1164,19 @@
             
             // Load specific texture
             const tex = textureLoader.load(draw.data.img, undefined, undefined, () => {
-                // Error fallback
-                materialArray[4].map = defaultFront;
+                // Keep the card identifiable even when the image request fails.
+                const canvas = document.createElement('canvas');
+                canvas.width = 384;
+                canvas.height = 640;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#181423';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#efd392';
+                ctx.font = '32px Georgia, serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(draw.data.name, 192, 320, 344);
+                tex.image = canvas;
+                tex.needsUpdate = true;
             });
             tex.colorSpace = THREE.SRGBColorSpace;
             tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
