@@ -139,8 +139,8 @@ test('serves card artwork and exposes the requested corner layout', async () => 
     const artwork = await fetch(`${base}/tarot_img/00.jpg`);
     assert.equal(artwork.status, 200);
     assert.match(artwork.headers.get('content-type') ?? '', /^image\/jpeg/);
-    assert.match(html, /\? `\/tarot_img\/\$\{source\.id/);
-    assert.match(html, /: `\/tarot_img\/\$\{suit\}_\$\{rank\}\.jpg`/);
+    assert.match(html, /\? `\.\/tarot_img\/\$\{source\.id/);
+    assert.match(html, /: `\.\/tarot_img\/\$\{suit\}_\$\{rank\}\.jpg`/);
     assert.match(html, /<h1>ETHER TAROT<\/h1>/);
     assert.match(html, /\.oracle-header h1\s*\{[^}]*white-space:nowrap/);
     assert.doesNotMatch(html, /id="history-panel"|#history-panel/);
